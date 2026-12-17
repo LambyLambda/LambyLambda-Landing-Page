@@ -283,7 +283,7 @@ details p { margin: .6em 0 0; color: var(--muted); }
 .avatar { display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 900; }
 
 /* ---------- consultation banner ---------- */
-.consult-wrap { padding: 60px 0 10px; }
+.consult-wrap { padding: 35px 0 50px; }
 .consult { position: relative; overflow: hidden; display: flex; align-items: center; gap: 30px; background: var(--yellow); border-radius: 34px; padding: 34px 40px; box-shadow: 0 20px 44px rgba(255,184,0,.35); transition: opacity .6s, transform .6s; }
 .consult::before { content: ''; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,.28); inset-block-start: -110px; inset-inline-end: -60px; }
 .consult-owl { flex: none; position: relative; animation: bob 3.6s ease-in-out infinite; }
