@@ -26,3 +26,8 @@ Backend `.env` must allow this origin: `PUBLIC_FORM_ORIGINS=http://localhost:517
 - Courses shown are the ACTIVE courses of the Academy system; their name, description, ages and delivery mode come from there.
 
 **Backend update needed:** the course popup uses the new `/public/courses/:id/curriculum` endpoint, so upload the latest `server/src/modules/applications/public.routes.js` to the backend and restart it. Outcomes in the popup are the session objectives written on the course's curriculum page; nothing is shown until a curriculum version is published.
+
+## Photos and reviews
+- Class photos: copy images to `public/classes/` and list them in `GALLERY` in `src/content.js`. Until then the section shows owl illustrations.
+- Reviews: add real, permitted parent feedback to `REVIEWS` in `src/content.js`. The section stays hidden while the list is empty.
+- The "gains", "how we teach", "platform" and "why LAM" wording is a first draft in `src/i18n.js`: please review it.

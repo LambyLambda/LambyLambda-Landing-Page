@@ -7,12 +7,13 @@ const EMPTY = { who: 'STUDENT', name: '', studentName: '', phone: '', age: '', c
 const latinDigits = (s) => s.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const PHONE = /^\+?[0-9 ()-]{7,20}$/;
 
-export default function ApplyForm({ t, courses, selectedCourse }) {
+export default function ApplyForm({ t, courses, selectedCourse, consult }) {
   const [f, setF] = useState(EMPTY);
   const [state, setState] = useState({ busy: false, error: '', done: null });
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
   const parent = f.who === 'PARENT';
 
+  useEffect(() => { if (consult) setF((x) => ({ ...x, note: x.note || consult.note })); }, [consult]);
   useEffect(() => { if (selectedCourse) setF((s) => ({ ...s, courseId: String(selectedCourse) })); }, [selectedCourse]);
 
   const submit = async (e) => {
@@ -65,6 +66,7 @@ export default function ApplyForm({ t, courses, selectedCourse }) {
           </button>
         ))}
       </div>
+      {consult && <div className="consult-hint">{consult.hint}</div>}
       {state.error && <div className="form-error" role="alert">{state.error}</div>}
       {/* Honeypot: hidden from people, bots tend to fill it in. */}
       <div className="hp" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} /></label></div>

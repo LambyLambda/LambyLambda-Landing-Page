@@ -31,15 +31,48 @@ export const T = {
       ],
     },
     why: {
-      title: 'ليه لام؟',
-      items: [
-        { t: 'الذكاء الاصطناعي في كل مجموعة', d: 'الطلاب بيستخدموا أدوات الذكاء الاصطناعي جوه الجلسات في كل مجموعاتنا.' },
-        { t: 'تعلّم بالتجربة', d: 'مشاريع صغيرة وأنشطة بدل المحاضرات الطويلة.' },
+      title: 'ليه لام؟', parents: 'للأهل', kids: 'للأطفال',
+      ai: 'الطلاب بيستخدموا أدوات الذكاء الاصطناعي جوه الجلسات في كل مجموعاتنا.',
+      parentCards: [
+        { t: 'منهج موحّد بجودة عالية', d: 'نفس المادة العلمية لكل المدربين وكل المجموعات، ومتجددة باستمرار عشان تواكب الترند.' },
+        { t: 'ولي الأمر في الصورة', d: 'مواعيد جلسات واضحة ومتابعة للحضور.' },
         { t: 'مدربين متخصصين', d: 'كل مجموعة ليها مدرب يتابعها بنفسه.' },
-        { t: 'أونلاين أو في المركز', d: 'اختار الطريقة اللي تناسبك.' },
-        { t: 'ولي الأمر في الصورة', d: 'متابعة واضحة لمواعيد الجلسات والحضور.' },
+        { t: 'أونلاين أو في المركز', d: 'اختار الطريقة اللي تناسب أسرتك.' },
+      ],
+      kidCards: [
+        { t: 'الذكاء الاصطناعي في كل مجموعة', d: 'بنستخدم أدوات الذكاء الاصطناعي جوه الجلسات في كل مجموعاتنا.' },
+        { t: 'تعلّم بالتجربة', d: 'ألعاب ومشاريع صغيرة بدل المحاضرات الطويلة.' },
+        { t: 'حكايات وأنشطة', d: 'كل جلسة فيها أنشطة متنوعة عشان ما نزهقش.' },
+        { t: 'منصة لام', d: 'الدروس والمواد في مكان واحد وسهل.' },
       ],
     },
+    gains: {
+      title: 'هيستفيد إيه طفلك مع لام؟', sub: 'نبني عقل مبدع النهاردة، ونجهّزه لبكرة.',
+      items: [
+        { t: 'تفكير يساعده في المدرسة', d: 'بنحبّب الطفل في المنطق والرياضيات والعلوم، ونخليه يشوف المواد الدراسية بعين جديدة.' },
+        { t: 'جاهز لمهن المستقبل', d: 'بننمّي التفكير البرمجي ونجرّب أحدث مجالات التكنولوجيا والذكاء الاصطناعي.' },
+        { t: 'مهارات للحياة', d: 'تفكير نقدي، شغل جماعي، وإن الطفل ما يخافش يغلط ويحاول تاني.' },
+      ],
+    },
+    teach: {
+      title: 'إزاي بنعلّم؟', sub: 'مبادئ بسيطة بتخلّي الطفل يحب يتعلم.',
+      items: [
+        { t: 'مواضيع مشوّقة', d: 'كل دورة حكاية: لعبة، مغامرة، أو فكرة تطبيق. الطفل بيتعلم وهو جوه القصة.' },
+        { t: 'مشاكل حقيقية', d: 'بنبدأ من سؤال حقيقي زي «إزاي نحرّك شخصية في لعبة؟» والمفاهيم بتيجي من الإجابة.' },
+        { t: 'من غير ضغط', d: 'الجلسة فيها أنشطة متنوعة وبنغيّر النشاط كل شوية عشان الطفل ما يزهقش.' },
+      ],
+    },
+    platform: {
+      title: 'منصة لام: كل حاجة في مكان واحد', sub: 'جلسات مباشرة مع المدرب، ومنصتنا بتجمع الدروس والمواد.',
+      items: [
+        { t: 'منصة لام', d: 'منصتنا الخاصة بتجمع الدروس والمواد والتمارين في مكان واحد.' },
+        { t: 'جلسات مباشرة ومواد مشتركة', d: 'الطفل بيتعلم مع مدربه في جلسة مباشرة، والمدرب بيشارك المواد والمشاريع.' },
+        { t: 'منهج موحّد ومتجدد', d: 'مادة علمية عالية الجودة لكل المدربين وكل المجموعات، بنحدّثها باستمرار عشان تواكب الترند.' },
+      ],
+    },
+    gallery: { title: 'بصّ على حصصنا', sub: 'لمحة من اللي بيحصل جوه حصص لام.', tiles: ['ألعاب ومشاريع', 'اختراعات وأفكار', 'فرحة الإنجاز', 'شغل جماعي', 'مغامرات برمجة', 'أول مشروع'] },
+    reviews: { title: 'آراء أولياء الأمور', sub: 'كلام حقيقي من أسرنا.' },
+    consult: { title: 'مش متأكد أنهي دورة تناسب طفلك؟', text: 'اطلب استشارة مجانية وهنساعدك تختار.', cta: 'اطلب استشارة مجانية', chat: 'كلمنا على واتساب', hint: 'اختار أقرب دورة وهنساعدك نغيّرها في المكالمة.', note: 'طلب استشارة مجانية' },
     faq: {
       title: 'أسئلة شائعة',
       items: [
@@ -91,15 +124,48 @@ export const T = {
       ],
     },
     why: {
-      title: 'Why LAM?',
-      items: [
-        { t: 'AI in every group', d: 'Students use AI tools inside the sessions of all our groups.' },
-        { t: 'Learn by doing', d: 'Small projects and activities instead of long lectures.' },
+      title: 'Why LAM?', parents: 'For parents', kids: 'For kids',
+      ai: 'Students use AI tools inside the sessions of all our groups.',
+      parentCards: [
+        { t: 'One high-quality curriculum', d: 'The same material for every instructor and every group, continuously updated to follow the trends.' },
+        { t: 'Parents in the loop', d: 'Clear session times and attendance follow-up.' },
         { t: 'Dedicated instructors', d: 'Every group has an instructor who follows it closely.' },
-        { t: 'Online or at the center', d: 'Choose the way that suits you.' },
-        { t: 'Parents in the loop', d: 'Clear session times and attendance.' },
+        { t: 'Online or at the center', d: 'Choose what suits your family.' },
+      ],
+      kidCards: [
+        { t: 'AI in every group', d: 'We use AI tools inside the sessions of all our groups.' },
+        { t: 'Learn by doing', d: 'Games and small projects instead of long lectures.' },
+        { t: 'Stories and activities', d: 'Every session mixes activities so nobody gets bored.' },
+        { t: 'The LAM platform', d: 'Lessons and materials in one easy place.' },
       ],
     },
+    gains: {
+      title: 'What your child gains with LAM', sub: 'We build a creative mind today and get it ready for tomorrow.',
+      items: [
+        { t: 'Thinking that helps at school', d: 'We build a love of logic, math and science, and a fresh look at school subjects.' },
+        { t: 'Ready for future careers', d: 'We grow computational thinking and try the most promising tech fields, including AI.' },
+        { t: 'Skills for life', d: 'Critical thinking, teamwork, and not being afraid to make mistakes and try again.' },
+      ],
+    },
+    teach: {
+      title: 'How we teach', sub: 'Simple principles that make kids want to learn.',
+      items: [
+        { t: 'Exciting topics', d: 'Every course is a story: a game, an adventure or an app idea. Kids learn while inside the story.' },
+        { t: 'Real problems', d: 'We start from a real question like "how do we make a game character move?" and the concepts come from the answer.' },
+        { t: 'No overloading', d: 'Sessions mix different activities and switch often so children stay engaged.' },
+      ],
+    },
+    platform: {
+      title: 'The LAM platform: everything in one place', sub: 'Live sessions with the instructor, and our platform that keeps lessons and materials together.',
+      items: [
+        { t: 'The LAM platform', d: 'Our own platform brings lessons, materials and exercises into one place.' },
+        { t: 'Live sessions + shared materials', d: 'Your child learns with the instructor in a live session, and the instructor shares materials and projects.' },
+        { t: 'One curriculum, always fresh', d: 'High-quality material, the same for every instructor and group, updated continuously to keep up with trends.' },
+      ],
+    },
+    gallery: { title: 'Take a look inside our classes', sub: 'A glimpse of what happens in a LAM class.', tiles: ['Games and projects', 'Ideas and inventions', 'The joy of finishing', 'Teamwork', 'Coding adventures', 'First project'] },
+    reviews: { title: 'What parents say', sub: 'Real words from our families.' },
+    consult: { title: 'Not sure which course fits your child?', text: 'Request a free consultation and we will help you choose.', cta: 'Request a free consultation', chat: 'Chat on WhatsApp', hint: 'Pick the closest course; we can change it on the call.', note: 'Free consultation request' },
     faq: {
       title: 'FAQ',
       items: [

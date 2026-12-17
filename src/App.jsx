@@ -4,12 +4,12 @@ import { API_BASE, API_KEY, CONTACT } from './config.js';
 import Owl from './components/Owl.jsx';
 import ApplyForm from './components/ApplyForm.jsx';
 import CourseModal from './components/CourseModal.jsx';
-import { Arrow, Calendar, Facebook, Family, Hands, Instagram, Laptop, Mail, Phone, Sparkle, Teacher, WhatsApp } from './components/Icons.jsx';
+import { Consult, Gains, Gallery, Platform, Reviews, Teach, WhyTabs } from './components/Sections.jsx';
+import { Arrow, Calendar, Facebook, Instagram, Mail, Phone, Sparkle, WhatsApp } from './components/Icons.jsx';
 import markLight from './assets/lam-mark.png';
 import markDark from './assets/lam-mark-on-dark.png';
 
 const initialLang = () => { try { return localStorage.getItem('lam-lang') === 'en' ? 'en' : 'ar'; } catch { return 'ar'; } };
-const WHY_ICONS = [Sparkle, Hands, Teacher, Laptop, Family];
 const waLink = (n) => `https://wa.me/${n.replace(/\D/g, '')}`;
 const goTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -39,6 +39,7 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [menu, setMenu] = useState(false);
   const [open, setOpen] = useState(null);
+  const [consulting, setConsulting] = useState(false);
   const t = T[lang];
   useReveal([courses.list.length, lang]);
 
@@ -55,7 +56,7 @@ export default function App() {
       .catch(() => setCourses({ list: [], status: 'error' }));
   }, []);
 
-  const apply = (id) => { setSelected(id ?? null); setOpen(null); setMenu(false); setTimeout(() => goTo('apply'), 30); };
+  const apply = (id, consult = false) => { setConsulting(consult === true); setSelected(id ?? null); setOpen(null); setMenu(false); setTimeout(() => goTo('apply'), 30); };
   const nav = (id) => (e) => { e.preventDefault(); setMenu(false); goTo(id); };
   const tones = ['blue', 'yellow', 'coral'];
 
@@ -103,6 +104,8 @@ export default function App() {
           </div>
         )}
 
+        <Gains t={t} />
+
         <section id="programs" className="section">
           <div className="wrap">
             <h2 className="reveal">{t.programs.title}</h2><p className="sub reveal">{t.programs.sub}</p>
@@ -133,30 +136,18 @@ export default function App() {
           </div>
         </section>
 
+        <Teach t={t} />
+        <Platform t={t} />
+        <WhyTabs t={t} />
+        <Gallery t={t} />
+        <Reviews t={t} lang={lang} />
+
         <section id="how" className="section tint">
           <div className="wrap">
             <h2>{t.how.title}</h2>
             <ol className="steps">
               {t.how.steps.map((s, i) => <li key={s.t}><span className="num">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
             </ol>
-          </div>
-        </section>
-
-        <section id="why" className="section">
-          <div className="wrap">
-            <h2 className="reveal">{t.why.title}</h2>
-            <div className="bento">
-              {t.why.items.map((x, i) => {
-                const Icon = WHY_ICONS[i % WHY_ICONS.length];
-                return (
-                  <div key={x.t} className={`bento-card ${i === 0 ? 'ai' : `tone-${tones[i % 3]}`} reveal`} style={{ transitionDelay: `${i * 70}ms` }}>
-                    <span className="bento-icon"><Icon width={i === 0 ? 34 : 26} height={i === 0 ? 34 : 26} /></span>
-                    <h3>{x.t}</h3><p>{x.d}</p>
-                    {i === 0 && <><i className="spark s1" /><i className="spark s2" /><i className="spark s3" /></>}
-                  </div>
-                );
-              })}
-            </div>
           </div>
         </section>
 
@@ -167,12 +158,14 @@ export default function App() {
           </div>
         </section>
 
+        <Consult t={t} waLink={waLink} onConsult={() => apply(null, true)} />
+
         <section id="apply" className="section apply">
           <span className="blob b-yellow" /><span className="blob b-coral" />
           <div className="wrap narrow">
             <div className="apply-card">
               <h2>{t.apply.title}</h2><p className="sub">{t.apply.sub}</p>
-              <ApplyForm t={t.apply} courses={courses.list} selectedCourse={selected} />
+              <ApplyForm t={t.apply} courses={courses.list} selectedCourse={selected} consult={consulting ? t.consult : null} />
             </div>
           </div>
         </section>

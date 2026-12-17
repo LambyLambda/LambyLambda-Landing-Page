@@ -56,7 +56,7 @@ export default function CourseModal({ course, tone, t, onClose, onApply }) {
         </header>
         <div className="modal-body">
           {course.description && <p className="modal-desc">{course.description}</p>}
-          <p className="ai-note"><Sparkle width={18} height={18} /> {t.why.items[0].d}</p>
+          <p className="ai-note"><Sparkle width={18} height={18} /> {t.why.ai}</p>
 
           {state.status === 'loading' && <p className="muted">{m.loading}</p>}
           {state.status === 'error' && <p className="muted">{m.error}</p>}

@@ -2,7 +2,7 @@
 export default function Owl({ mood = 'wave', size = 260, className = '' }) {
   const arm = '#EBA00C';
   return (
-    <svg className={className} width={size} height={size * 1.25} viewBox="0 0 200 250" role="img" aria-label="LAM owl">
+    <svg className={className} overflow="visible" width={size} height={size * 1.25} viewBox="0 0 200 250" role="img" aria-label="LAM owl">
       {/* arms */}
       <rect x="14" y="108" width="22" height="78" rx="11" fill={arm} />
       {mood === 'wave'

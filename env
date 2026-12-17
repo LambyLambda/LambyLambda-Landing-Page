@@ -1,0 +1,14 @@
+# Where the Academy backend lives. Leave empty in development (the dev server proxies /api to VITE_API_TARGET).
+# Production example: https://academyaip.youthverses.com/api/v1
+VITE_API_BASE=https://academyaip.youthverses.com/api/v1
+# Dev only: backend address for the proxy
+VITE_API_TARGET=https://academyaip.youthverses.com
+# Only if PUBLIC_FORM_API_KEY is set on the backend (note: anything in a website build is visible to visitors)
+VITE_PUBLIC_FORM_API_KEY=
+
+# Contact details shown in the footer (leave empty to hide)
+VITE_WHATSAPP=010 21001617
+VITE_PHONE=010 21001617
+VITE_EMAIL=lambdaacademy.ai@gmail.com
+VITE_FACEBOOK=https://www.facebook.com/LamByLambda
+VITE_INSTAGRAM=https://www.instagram.com/lambylambda/

@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     server: {
       port: 5174,
-      proxy: { '/api': { target: 'https://academyaip.youthverses.com' || 'http://localhost:5000', changeOrigin: true, secure: true, followRedirects: true } },
+      proxy: { '/api': { target: env.VITE_API_TARGET || 'http://localhost:5000', changeOrigin: true, secure: true, followRedirects: true } },
     },
   };
 });
